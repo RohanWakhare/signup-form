@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your account with our simple and secure signup form.">
+  <link rel="icon" href="https://fav.farm/✍️" type="image/x-icon">
+  <title>Sign Up | Create Your Account</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 40px 60px;
+    }
+
+    h1 {
+      font-size: 90px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      max-width: 1180px;
+    }
+
+    /* Underline-only text fields */
+    .field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #fff;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 32px;
+      padding: 14px 0;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .field::placeholder { color: #fff; opacity: 1; }
+    .field:focus { border-bottom-color: #4da3ff; }
+
+    /* Make the date input show light text + placeholder */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+    input[type="date"] {
+      color: #fff;
+    }
+
+    .options {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 22px;
+      margin-top: 10px;
+    }
+
+    .radio-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .checkbox-group label { cursor: pointer; }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #1a73e8;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      font-size: 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 16px 56px;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #e6e6e6; }
+
+    .success-msg {
+      display: none;
+      margin-top: 24px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 22px;
+      color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Signup</h1>
+
+  <form id="signupForm">
+    <input class="field" type="text" id="fullName" placeholder="Full Name" required>
+    <input class="field" type="email" id="email" placeholder="Email" required>
+    <input class="field" type="password" id="password" placeholder="Password" required>
+    <input class="field" type="password" id="confirmPassword" placeholder="Confirm Password" required>
+    <input class="field" type="date" id="dob" required>
+
+    <div class="options">
+      <div class="radio-group">
+        <label><input type="radio" name="role" value="student" required> Student</label>
+        <label><input type="radio" name="role" value="employee"> Employee</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">I agree to all the Terms and conditions</label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Signup</button>
+
+    <div class="success-msg" id="successMsg">✅ Account created successfully! Welcome aboard.</div>
+  </form>
+
+  <script>
+    const form = document.getElementById('signupForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const password = document.getElementById('password');
+      const confirm = document.getElementById('confirmPassword');
+
+      // Native validity messages handle empty/format; add a custom match check.
+      if (confirm.value !== password.value) {
+        confirm.setCustomValidity('Passwords do not match.');
+        confirm.reportValidity();
+        return;
+      }
+      confirm.setCustomValidity('');
+
+      document.getElementById('successMsg').style.display = 'block';
+      form.reset();
+    });
+
+    // Clear the custom mismatch message as the user retypes.
+    document.getElementById('confirmPassword').addEventListener('input', function () {
+      this.setCustomValidity('');
+    });
+  </script>
+
+</body>
+</html>
